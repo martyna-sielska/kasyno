@@ -6,17 +6,28 @@ const rnd = (n) => crypto.getRandomValues(new Uint32Array(1))[0] % n;
 const icon = (id, cls = "") => `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true"><use href="#${id}"/></svg>`;
 
 /* ---------- żetony ---------- */
-const KEY = "kasyno-zetony";
-let money = 1000;
-try {
-  const saved = localStorage.getItem(KEY);
-  if (saved !== null && Number.isSafeInteger(+saved) && +saved >= 0) money = +saved;
-} catch {}
+// Żetony należą do sesji przeglądarki: zostają po odświeżeniu i w innych kartach,
+// a po zamknięciu przeglądarki gra zaczyna się od 1000. Pliki z dysku nie mają ciasteczek, więc tam działa sessionStorage.
+const KEY = "kasyno-zetony", START = 1000, onDisk = location.protocol === "file:";
+function loadMoney() {
+  try {
+    localStorage.removeItem(KEY); // zapis ze starszej wersji strony
+    const saved = onDisk ? sessionStorage.getItem(KEY) : document.cookie.match(/(?:^|; )kasyno-zetony=(\d+)/)?.[1];
+    return saved && Number.isSafeInteger(+saved) ? +saved : START;
+  } catch { return START; }
+}
+function saveMoney() {
+  try {
+    if (onDisk) sessionStorage.setItem(KEY, money);
+    else document.cookie = `${KEY}=${money}; SameSite=Lax`;
+  } catch {}
+}
+let money = loadMoney();
 let chip = 10;
 
 function pay(diff) {
   money += diff;
-  try { localStorage.setItem(KEY, money); } catch {}
+  saveMoney();
   $("balance").textContent = money;
   $("refill").hidden = money >= 100;
 }
