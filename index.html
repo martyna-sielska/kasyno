@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#37081a" />
+    <meta name="description" content="Osiem gier na wirtualne żetony. Bez prawdziwych pieniędzy." />
+    <title>Kasyno</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" class="defs" aria-hidden="true">
+      <defs>
+        <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe3a1" /><stop offset=".5" stop-color="#d99b3d" /><stop offset="1" stop-color="#8c5518" /></linearGradient>
+        <radialGradient id="wood" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#a6522b" /><stop offset="1" stop-color="#4b1a10" /></radialGradient>
+        <linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5cc5e8" /><stop offset="1" stop-color="#1668a5" /></linearGradient>
+        <symbol id="pik" viewBox="0 0 100 100"><path d="M50 6C62 28 92 42 92 64c0 20-25 27-36 11 1 9 4 14 11 19H33c7-5 10-10 11-19C33 91 8 84 8 64 8 42 38 28 50 6Z" /></symbol>
+        <symbol id="kier" viewBox="0 0 100 100"><path d="M50 93C38 74 7 58 7 33 7 8 40 4 50 29 60 4 93 8 93 33c0 25-31 41-43 60Z" /></symbol>
+        <symbol id="karo" viewBox="0 0 100 100"><path d="M50 4C58 22 70 38 86 50 70 62 58 78 50 96 42 78 30 62 14 50 30 38 42 22 50 4Z" /></symbol>
+        <symbol id="trefl" viewBox="0 0 100 100"><circle cx="50" cy="27" r="21" /><circle cx="27" cy="59" r="21" /><circle cx="73" cy="59" r="21" /><path d="M43 40h14v30c1 12 4 18 11 24H32c7-6 10-12 11-24Z" /></symbol>
+
+        <symbol id="wisnia" viewBox="0 0 100 100"><path d="M33 60C36 38 48 20 66 12M69 66C70 42 68 26 66 12" fill="none" stroke="#3f7d2c" stroke-width="5" stroke-linecap="round" /><path d="M66 13C76 2 92 6 96 18 84 26 72 24 66 13Z" fill="#58a63c" /><circle cx="31" cy="70" r="21" fill="#c9152f" /><circle cx="70" cy="74" r="21" fill="#e02440" /><path d="M14 80a21 21 0 0 0 36-1 26 26 0 0 1-36 1ZM53 85a21 21 0 0 0 36-2 26 26 0 0 1-36 2Z" fill="#860a20" /><ellipse cx="24" cy="62" rx="6" ry="4" fill="#fff" opacity=".75" transform="rotate(-35 24 62)" /><ellipse cx="63" cy="66" rx="6" ry="4" fill="#fff" opacity=".75" transform="rotate(-35 63 66)" /></symbol>
+        <symbol id="cytryna" viewBox="0 0 100 100"><g transform="rotate(-28 50 50)"><path d="M4 50c8-3 9-9 15-16 16-19 46-19 62 0 6 7 7 13 15 16-8 3-9 9-15 16-16 19-46 19-62 0C13 59 12 53 4 50Z" fill="#ffd52e" /><path d="M12 55c18 14 52 16 76 0-12 30-62 34-76 0Z" fill="#e5a30f" /><ellipse cx="38" cy="35" rx="13" ry="5" fill="#fff" opacity=".7" transform="rotate(-16 38 35)" /></g><path d="M78 24C76 10 86 3 97 5c0 12-7 20-19 19Z" fill="#58a63c" /></symbol>
+        <symbol id="dzwon" viewBox="0 0 100 100"><circle cx="50" cy="84" r="10" fill="#8c5518" /><path d="M50 8c7 0 9 4 9 9 16 5 20 19 21 34 1 13 4 18 11 24v6H9v-6c7-6 10-11 11-24 1-15 5-29 21-34 0-5 2-9 9-9Z" fill="url(#brass)" /><path d="M9 75h82v7H9Z" fill="#a9691f" /><path d="M36 27c-6 8-7 20-8 34" fill="none" stroke="#fff6d8" stroke-width="5" stroke-linecap="round" /></symbol>
+        <symbol id="globus" viewBox="0 0 100 100"><path d="M78 12a46 46 0 0 1-44 72" fill="none" stroke="#a9691f" stroke-width="6" stroke-linecap="round" /><path d="M50 84v8M30 95h40" stroke="#a9691f" stroke-width="7" stroke-linecap="round" /><circle cx="47" cy="44" r="35" fill="url(#sea)" /><path d="M22 21c10-9 22-12 30-10 2 8-6 9-8 15-2 7 5 9 2 15-4 7-12 3-15 11-2 7 2 12-3 17C15 62 11 50 12 42c1-9 4-15 10-21ZM60 28c7-5 13-2 17 1 5 9 6 19 3 28-5 8-11 6-13-1-1-6-9-7-11-14-1-6 0-10 4-14Z" fill="#79b84a" /></symbol>
+        <symbol id="siodemka" viewBox="0 0 100 100"><path d="M14 12h74v18C68 48 58 66 57 92H30c1-25 12-43 29-57H32v9H14Z" fill="#8c5518" transform="translate(4 4)" /><path d="M14 12h74v18C68 48 58 66 57 92H30c1-25 12-43 29-57H32v9H14Z" fill="#e2203c" stroke="#ffe3a1" stroke-width="4" stroke-linejoin="round" /><path d="M21 19h58" stroke="#ff8d95" stroke-width="4" stroke-linecap="round" /></symbol>
+        <symbol id="klejnot" viewBox="0 0 100 100"><path d="M26 16h48l22 25-46 47L4 41Z" fill="#35c3e8" /><path d="M26 16 34 41H4ZM74 16l22 25H66Z" fill="#8be6fb" /><path d="M34 41h32L50 16Z" fill="#d8f8ff" /><path d="M66 41h30L50 88Z" fill="#1583b5" /><path d="M34 41h32L50 88Z" fill="#23a4d3" /></symbol>
+        <symbol id="mina" viewBox="0 0 100 100"><path d="M50 6v88M6 50h88M19 19l62 62M81 19 19 81" stroke="#17171c" stroke-width="9" stroke-linecap="round" /><circle cx="50" cy="50" r="30" fill="#2a2a33" /><path d="M24 64a30 30 0 0 0 54-3 34 34 0 0 1-54 3Z" fill="#0c0c10" /><circle cx="40" cy="39" r="7" fill="#fff" opacity=".85" /><circle cx="57" cy="55" r="6" fill="#ff4257" /></symbol>
+      </defs>
+    </svg>
+
+    <header>
+      <a id="back" class="small" href="#/" hidden>‹ Gry</a>
+      <h1 id="title" tabindex="-1">Kasyno</h1>
+      <div class="purse">
+        <button id="refill" class="small" aria-label="Dobierz 1000 żetonów" hidden>+1000</button>
+        <span class="balance"><i class="coin"></i><b id="balance">1000</b><span class="sr"> żetonów</span></span>
+      </div>
+    </header>
+
+    <main>
+      <section class="screen lobby" data-screen="">
+        <div class="hero">
+          <svg class="rays" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="rays"></svg>
+          <div class="intro">
+            <h2>Stoły są otwarte</h2>
+            <p>Osiem gier w jednym miejscu. Dostajesz 1000 żetonów na start i grasz tylko dla zabawy.</p>
+            <button id="toGames" class="btn">Wybierz grę</button>
+          </div>
+          <div class="art" aria-hidden="true">
+            <svg id="heroWheel" viewBox="-200 -200 400 400"></svg>
+            <svg class="props" viewBox="0 0 400 300" id="props"></svg>
+          </div>
+        </div>
+        <div class="hall" id="hall">
+          <div class="welcome"><h2>Wybierz grę</h2><p>Żetony są wirtualne i służą tylko do zabawy. Nie można ich kupić ani wypłacić.</p></div>
+          <nav id="tiles" aria-label="Gry"></nav>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="ruletka" hidden>
+        <p class="rule">Wybierz żeton, połóż go na stole i zakręć kołem. Możesz obstawić kilka pól naraz.</p>
+        <div class="rgrid">
+          <div class="wheelbox">
+            <svg id="wheel" viewBox="-200 -200 400 400" role="img" aria-label="Koło ruletki"></svg>
+          </div>
+          <div class="rside">
+            <div id="table" class="table"></div>
+            <div class="controls">
+              <div class="chips" role="group" aria-label="Wartość żetonu"></div>
+              <div class="acts">
+                <button id="rUndo" class="small">Cofnij</button>
+                <button id="rClear" class="small">Wyczyść</button>
+                <button id="rRepeat" class="small">Powtórz</button>
+                <button id="rSpin" class="btn">Zakręć</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="rfoot"><p id="rMsg" class="msg" role="status">Połóż żeton na wybranym polu.</p><ol id="hist" aria-label="Ostatnie numery"></ol></div>
+      </section>
+
+      <section class="screen" data-screen="automat" hidden>
+        <p class="rule">Liczy się środkowy rząd.</p>
+        <div class="duo">
+          <div class="machine">
+            <div class="top">Trzy siódemki</div>
+            <div class="reels" id="reels"><div class="reel"></div><div class="reel"></div><div class="reel"></div></div>
+            <p id="sMsg" class="msg" role="status">Wybierz stawkę i zagraj.</p>
+            <button id="lever" class="lever" aria-label="Pociągnij dźwignię"><i></i></button>
+          </div>
+          <div class="panel">
+            <ul id="pays" class="pays" aria-label="Wypłaty za stawkę"></ul>
+            <div class="chips" role="group" aria-label="Stawka"></div>
+            <button id="sSpin" class="btn">Zagraj</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="blackjack" hidden>
+        <p class="rule">Zbierz więcej punktów niż krupier, ale nie przekrocz 21. Krupier dobiera do 17.</p>
+        <div class="felt">
+          <div><span class="who">Krupier <b id="dSum"></b></span><div id="dealer" class="hand"></div></div>
+          <p id="bMsg" class="msg" role="status">Blackjack płaci 3 do 2</p>
+          <div><div id="player" class="hand"></div><span class="who">Ty <b id="pSum"></b></span></div>
+        </div>
+        <div class="controls">
+          <div class="chips" role="group" aria-label="Stawka"></div>
+          <div class="acts">
+            <button id="bDeal" class="btn">Rozdaj</button>
+            <button id="bHit" class="btn" hidden>Dobierz</button>
+            <button id="bStand" class="btn alt" hidden>Pas</button>
+            <button id="bDouble" class="btn alt" hidden>Podwój</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="poker" hidden>
+        <p class="rule">Kliknij karty, które chcesz zatrzymać. Resztę wymienisz raz. Płaci dopiero para waletów.</p>
+        <div class="duo">
+          <div class="pokertable"><div id="vHand" class="vhand"></div><p id="vMsg" class="msg" role="status">Wybierz stawkę i rozdaj karty.</p></div>
+          <div class="panel">
+            <ul id="vPays" class="pays text" aria-label="Wypłaty za stawkę"></ul>
+            <div class="chips" role="group" aria-label="Stawka"></div>
+            <button id="vGo" class="btn">Rozdaj</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="plinko" hidden>
+        <p class="rule">Upuść kulkę. Przegródka, do której wpadnie, mnoży stawkę.</p>
+        <div class="duo">
+          <svg id="board" class="stage" viewBox="0 0 440 410" role="img" aria-label="Plansza Plinko"></svg>
+          <div class="panel">
+            <p id="pMsg" class="msg" role="status">Możesz puścić kilka kulek naraz.</p>
+            <div class="chips" role="group" aria-label="Stawka"></div>
+            <button id="pDrop" class="btn">Upuść kulkę</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="miny" hidden>
+        <p class="rule">Odkrywaj diamenty i wypłać, zanim trafisz na minę. Każdy diament podnosi wygraną.</p>
+        <div class="duo">
+          <div id="field" class="field"></div>
+          <div class="panel">
+            <p id="mMsg" class="msg" role="status">Wybierz liczbę min i stawkę.</p>
+            <div id="mCount" class="seg" role="group" aria-label="Liczba min"></div>
+            <div class="chips" role="group" aria-label="Stawka"></div>
+            <button id="mGo" class="btn">Zagraj</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="kosci" hidden>
+        <p class="rule">Obstaw wynik rzutu dwiema kostkami.</p>
+        <div class="duo">
+          <div class="tray"><div class="dice" id="dice"></div><b id="kSum" class="sum"></b></div>
+          <div class="panel">
+            <p id="kMsg" class="msg" role="status">Wybierz zakład i rzuć.</p>
+            <div id="kBets" class="opts" role="group" aria-label="Zakład"></div>
+            <div class="chips" role="group" aria-label="Stawka"></div>
+            <button id="kGo" class="btn">Rzuć kostkami</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="kolo" hidden>
+        <p class="rule">Zakręć kołem. Pole pod strzałką mnoży stawkę.</p>
+        <div class="duo">
+          <svg id="fortune" class="stage" viewBox="-200 -212 400 412" role="img" aria-label="Koło fortuny"></svg>
+          <div class="panel">
+            <p id="fMsg" class="msg" role="status">Wybierz stawkę i zakręć.</p>
+            <div class="chips" role="group" aria-label="Stawka"></div>
+            <button id="fGo" class="btn">Zakręć</button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="./kasyno.js"></script>
+    <script src="./gry.js"></script>
+  </body>
+</html>
