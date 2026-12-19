@@ -56,7 +56,7 @@ function openSink() {
   swapping = false;
   $("sinkTitle").textContent = T("Kasa pusta!");
   $("sinkText").textContent = T("Szop z kuchni ma dla ciebie robotę. Wyszoruj 5 talerzy, a dostaniesz 1000 żetonów.");
-  $("scrub").hidden = $("leave").hidden = false;
+  $("scrub").hidden = false;
   $("paid").hidden = true;
   $("sink").classList.remove("done");
   dirtyPlate();
@@ -97,7 +97,7 @@ function payday() {
   $("sink").classList.add("done");
   $("sinkTitle").textContent = T(shifts >= 3 ? "Pracownik miesiąca!" : "Lśnią jak nowe!");
   $("sinkText").textContent = shifts > 1 ? T("Wypłata: {0} żetonów. To już zmiana numer {1} na zmywaku.", WAGE, shifts) : T("Wypłata: {0} żetonów. Szop jest pod wrażeniem.", WAGE);
-  $("scrub").hidden = $("leave").hidden = true;
+  $("scrub").hidden = true;
   $("paid").hidden = false;
   $("paid").focus();
   pay(WAGE);
@@ -115,4 +115,7 @@ $("scrub").onclick = () => {
   const i = stains.findIndex((s) => s > 0);
   if (i >= 0) rub(i, 3, 220, 226);
 };
-$("leave").onclick = $("paid").onclick = () => $("sink").close();
+// Ze zmywaka nie ma ucieczki: Esc nie działa, a zamknięte okno otwiera się znowu.
+$("paid").onclick = () => $("sink").close();
+$("sink").oncancel = (e) => e.preventDefault();
+new MutationObserver(() => { if (!$("sink").open && money < 10) openSink(); }).observe($("sink"), { attributeFilter: ["open"] });

@@ -262,8 +262,7 @@ h2 { font-size: clamp(32px, 5vw, 56px); }
   .hero { min-height: calc(100svh - 56px); }
   .hall { height: calc(100svh - 56px); padding: 14px; }
   #tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); max-height: none; }
-  .ingame #lang, .purse:has(#refill:not([hidden])) #lang { display: none; }
-  .lobby-on #lang { display: inline-flex !important; }
+  .ingame #lang { display: none; }
   #back span { display: none; }
   #back { min-width: 44px; justify-content: center; padding-inline: 0; font-size: 22px; }
   .lobby { padding: 0; }
@@ -334,7 +333,7 @@ h2 { font-size: clamp(32px, 5vw, 56px); }
   #tiles span { min-height: 60px; padding: 8px 14px 10px; font-size: clamp(18px, 3.4vw, 28px); }
   #back { padding-inline: 16px; font-size: 18px; }
   #back span { display: inline; }
-  .ingame #lang, .purse:has(#refill:not([hidden])) #lang { display: inline-flex; }
+  .ingame #lang { display: inline-flex; }
   .balance { font-size: 23px; }
   .rule { font-size: 19px; }
   .panel { max-width: 560px; }

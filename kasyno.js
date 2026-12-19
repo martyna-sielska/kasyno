@@ -29,9 +29,7 @@ function pay(diff) {
   money += diff;
   saveMoney();
   $("balance").textContent = money;
-  $("refill").hidden = money >= 100;
 }
-$("refill").onclick = () => pay(1000);
 
 function say(id, text, win = false) {
   said[id] = text;

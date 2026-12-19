@@ -35,7 +35,6 @@
       <h1 id="title" tabindex="-1">Kasyno</h1>
       <div class="purse">
         <button id="lang" class="small">EN</button>
-        <button id="refill" class="small" aria-label="Dobierz 1000 żetonów" hidden>+1000</button>
         <span class="balance"><i class="coin"></i><b id="balance">1000</b><span class="sr"> żetonów</span></span>
       </div>
     </header>
@@ -233,14 +232,13 @@
       </section>
     </main>
 
-    <dialog id="sink" aria-labelledby="sinkTitle">
+    <dialog id="sink" closedby="none" aria-labelledby="sinkTitle">
       <h2 id="sinkTitle"></h2>
       <p id="sinkText"></p>
       <svg id="kitchen" viewBox="0 0 440 330" aria-hidden="true"></svg>
       <div id="rack" role="img"></div>
       <div class="acts">
         <button id="scrub" class="btn">Szoruj</button>
-        <button id="leave" class="small">Nie, dzięki</button>
         <button id="paid" class="btn" hidden>Wracam do gry</button>
       </div>
     </dialog>

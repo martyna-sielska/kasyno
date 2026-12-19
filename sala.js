@@ -45,7 +45,6 @@ function route() {
   document.title = game ? `${T(game[1])} – ${T("Kasyno")}` : T("Kasyno");
   document.body.style.background = game ? game[2] : hall ? "#260411" : "";
   document.body.classList.toggle("ingame", !!game);
-  document.body.classList.toggle("lobby-on", !screen);
 }
 addEventListener("hashchange", () => {
   route();
@@ -73,3 +72,4 @@ onLang(() => {
   route();
 });
 setLang(lang);
+checkBroke(); // po odświeżeniu z pustą kasą od razu na zmywak
