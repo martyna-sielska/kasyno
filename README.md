@@ -19,4 +19,5 @@ Otwórz `index.html` w przeglądarce. Niczego nie trzeba instalować.
 - `gry2.js`: rakieta, wyżej czy niżej, keno, zdrapka
 - `sala.js`: strona tytułowa, kafle i przełączanie ekranów
 - `jezyk.js`: teksty po angielsku i zmiana języka
+- `wersja.sh`: numery wersji plików, uruchom przed wysłaniem zmian
 - `fonts/`: czcionki Limelight i Outfit z licencjami
