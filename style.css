@@ -220,6 +220,27 @@ h2 { font-size: clamp(32px, 5vw, 56px); }
 #foil { position: absolute; inset: 16px; width: calc(100% - 32px); height: calc(100% - 32px); border-radius: 10px; touch-action: none; cursor: grab; transition: opacity .35s; }
 #foil.gone { opacity: 0; pointer-events: none; }
 
+/* zmywak */
+#sink { width: min(100% - 24px, 520px); max-height: calc(100svh - 16px); padding: clamp(14px, 3svh, 26px); border: 0; border-radius: 26px; background: #0f5f5c; color: var(--cream); text-align: center; box-shadow: 0 0 0 6px #d99b3d, 0 24px 60px #000a; }
+#sink::backdrop { background: #1a0209d9; }
+#sink[open] { animation: rise .45s cubic-bezier(.2, 1.3, .4, 1); }
+@keyframes rise { from { transform: translateY(60vh); } }
+#sink h2 { font-size: clamp(28px, 6vw, 42px); }
+#sinkText { margin: 8px auto 12px; max-width: 40ch; text-wrap: balance; }
+#kitchen { display: block; width: min(100%, 62svh); margin: auto; touch-action: none; cursor: grab; user-select: none; }
+#kitchen:active { cursor: grabbing; }
+#plate { transform-origin: 220px 226px; transition: transform .35s ease-in, opacity .35s; }
+#plate.away { transform: translateX(260px) rotate(120deg); opacity: 0; }
+#stains path { transition: opacity .15s; }
+#bubbles circle { fill: #ffffffb3; stroke: #fff; stroke-width: 1.5; pointer-events: none; animation: float .9s ease-out forwards; }
+@keyframes float { to { transform: translateY(-70px); opacity: 0; } }
+#sink.done #raccoon { animation: hop .4s ease-in-out 6 alternate; }
+@keyframes hop { to { transform: translateY(-9px); } }
+#rack { display: flex; justify-content: center; gap: 8px; margin: 12px 0 14px; }
+#rack i { width: 28px; height: 28px; border-radius: 50%; border: 3px solid #ffffff4d; }
+#rack .clean { border-color: #2f7fc0; background: radial-gradient(circle, #e8e3d6 45%, #fffdf8 50%); }
+#sink .acts { justify-content: center; }
+
 .fall { position: fixed; z-index: 20; top: -40px; pointer-events: none; animation: fall 1.9s ease-in forwards; }
 @keyframes fall { to { transform: translateY(110vh) rotate(var(--t)); } }
 

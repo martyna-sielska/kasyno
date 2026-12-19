@@ -24,6 +24,7 @@ $("refill").onclick = () => pay(1000);
 
 function say(id, text, win = false) {
   said[id] = text;
+  setTimeout(() => checkBroke(), 1400);
   $(id).textContent = T(text);
   $(id).classList.toggle("win", win);
 }

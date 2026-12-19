@@ -65,6 +65,11 @@ const EN = {
 
   "Zdrap pole palcem albo myszką. Trzy takie same symbole wygrywają.": "Scratch with your finger or mouse. Three matching symbols win.",
   "Wybierz stawkę i kup zdrapkę.": "Choose your bet and buy a card.", "Kup zdrapkę": "Buy a card", "Odkryj wszystko": "Reveal all", "Zdrapuj!": "Scratch away!",
+
+  "Kasa pusta!": "You're broke!", "Szop z kuchni ma dla ciebie robotę. Wyszoruj 5 talerzy, a dostaniesz 1000 żetonów.": "The kitchen raccoon has a job for you. Scrub 5 plates and you'll get 1000 chips.",
+  "Szoruj": "Scrub", "Nie, dzięki": "No, thanks", "Wracam do gry": "Back to the games", "Umyte talerze: {0} z {1}": "Plates washed: {0} of {1}",
+  "Pracownik miesiąca!": "Employee of the month!", "Lśnią jak nowe!": "Squeaky clean!",
+  "Wypłata: {0} żetonów. Szop jest pod wrażeniem.": "Your pay: {0} chips. The raccoon is impressed.", "Wypłata: {0} żetonów. To już zmiana numer {1} na zmywaku.": "Your pay: {0} chips. That was dishwashing shift number {1}.",
 };
 
 let lang = /^pl/i.test(navigator.language) ? "pl" : "en";
