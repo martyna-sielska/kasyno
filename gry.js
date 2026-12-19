@@ -10,7 +10,7 @@ function take(msgId) {
   pay(-chip);
   return chip;
 }
-const times = (x) => "×" + String(x).replace(".", ",");
+const times = (x) => "×" + T(x);
 
 /* ---------- wideo poker ---------- */
 const HANDS = [
@@ -37,12 +37,17 @@ function rankHand(hand) {
   return [0, 10, 11, 12].some((i) => count[i] === 2) ? 8 : -1;
 }
 let vDeck = [], vCards = [], vHold = new Set(), vBet = 0, vOpen = false;
-$("vPays").innerHTML = HANDS.map(([name, x]) => `<li>${name}<b>×${x}</b></li>`).join("");
+const showVPays = () => ($("vPays").innerHTML = HANDS.map(([name, x]) => `<li>${T(name)}<b>×${x}</b></li>`).join(""));
+let vRank = -1;
+showVPays();
+const labelPoker = () => ($("vGo").textContent = T(vOpen ? "Wymień karty" : "Rozdaj"));
+onLang(() => { showVPays(); markHand(vRank); showPoker([]); labelPoker(); });
 function showPoker(fresh) {
   $("vHand").innerHTML = vCards.map((c, i) =>
-    `<button class="slot" data-i="${i}" aria-pressed="${vHold.has(i)}" ${vOpen ? "" : "disabled"}>${cardHTML(c, fresh.includes(i) ? "new" : "")}<span class="held">${vHold.has(i) ? "Zostaje" : ""}</span></button>`).join("");
+    `<button class="slot" data-i="${i}" aria-pressed="${vHold.has(i)}" ${vOpen ? "" : "disabled"}>${cardHTML(c, fresh.includes(i) ? "new" : "")}<span class="held">${vHold.has(i) ? T("Zostaje") : ""}</span></button>`).join("");
 }
 function markHand(rank) {
+  vRank = rank;
   [...$("vPays").children].forEach((li, i) => li.classList.toggle("on", i === rank));
 }
 $("vHand").onclick = (e) => {
@@ -63,8 +68,8 @@ $("vGo").onclick = () => {
     vOpen = true;
     showPoker([0, 1, 2, 3, 4]);
     markHand(rankHand(vCards));
-    $("vGo").textContent = "Wymień karty";
-    say("vMsg", `Stawka: ${vBet}. Które karty zostają?`);
+    labelPoker();
+    say("vMsg", ["Stawka: {0}. Które karty zostają?", vBet]);
     return;
   }
   const fresh = [0, 1, 2, 3, 4].filter((i) => !vHold.has(i));
@@ -75,8 +80,8 @@ $("vGo").onclick = () => {
   const rank = rankHand(vCards), won = rank < 0 ? 0 : HANDS[rank][1] * vBet;
   markHand(rank);
   pay(won);
-  $("vGo").textContent = "Rozdaj";
-  say("vMsg", won ? `${HANDS[rank][0]}. Wypłata: ${won}` : "Brak układu. Jeszcze raz?", won > 0);
+  labelPoker();
+  say("vMsg", won ? ["{0}. Wypłata: {1}", HANDS[rank][0], won] : "Brak układu. Jeszcze raz?", won > 0);
   if (won > vBet) celebrate("vMsg");
 };
 
@@ -95,6 +100,7 @@ const binColor = (x) => (x >= 6 ? "#e2203c" : x >= 2 ? "#f0782c" : x > 1 ? "#efb
   $("board").innerHTML = `<path d="M194 4h52l190 344v56H4v-56Z" fill="#2a1650" stroke="url(#brass)" stroke-width="5" stroke-linejoin="round"/>${pegs}${bins}<g id="balls"></g>`;
 }
 let falling = 0;
+onLang(() => $("board").querySelectorAll(".bin text").forEach((t, i) => (t.textContent = T(BINS[i]))));
 $("pDrop").onclick = async () => {
   if (falling >= 8) return;
   const bet = take("pMsg");
@@ -120,7 +126,7 @@ $("pDrop").onclick = async () => {
   falling--;
   const cell = $("board").querySelectorAll(".bin")[bin];
   cell.classList.add("lit");
-  say("pMsg", `${times(BINS[bin])}. Wypłata: ${won}`, won > bet);
+  say("pMsg", ["×{0}. Wypłata: {1}", BINS[bin], won], won > bet);
   if (won >= bet * 2) celebrate("pMsg");
   await wait(500);
   cell.classList.remove("lit");
@@ -147,10 +153,10 @@ function showMines() {
       b.dataset.look = look + mine;
     }
     b.disabled = !mOpen || open;
-    b.setAttribute("aria-label", `Pole ${i + 1}` + (open || over ? (mine ? ", mina" : ", diament") : ""));
+    b.setAttribute("aria-label", T(open || over ? (mine ? "Pole {0}, mina" : "Pole {0}, diament") : "Pole {0}", i + 1));
   });
-  $("mCount").innerHTML = [3, 5, 10].map((n) => `<button data-n="${n}" aria-pressed="${n === mineCount}" ${mOpen ? "disabled" : ""}>${n} min${n === 3 ? "y" : ""}</button>`).join("");
-  $("mGo").textContent = mOpen ? (opened.size ? `Wypłać ${mineWin()}` : "Odkryj pole") : "Zagraj";
+  $("mCount").innerHTML = [3, 5, 10].map((n) => `<button data-n="${n}" aria-pressed="${n === mineCount}" ${mOpen ? "disabled" : ""}>${T(n === 3 ? "{0} miny" : "{0} min", n)}</button>`).join("");
+  $("mGo").textContent = mOpen ? (opened.size ? T("Wypłać {0}", mineWin()) : T("Odkryj pole")) : T("Zagraj");
   $("mGo").disabled = mOpen && !opened.size;
 }
 $("mCount").onclick = (e) => {
@@ -167,7 +173,7 @@ function cashMines() {
   mOpen = false;
   pay(won);
   showMines();
-  say("mMsg", `Wypłata: ${won}`, true);
+  say("mMsg", ["Wypłata: {0}", won], true);
   celebrate("mMsg");
 }
 $("mGo").onclick = () => {
@@ -179,7 +185,7 @@ $("mGo").onclick = () => {
   opened = new Set();
   mOpen = true;
   showMines();
-  say("mMsg", `Stawka: ${mBet}. Odkryj pierwsze pole.`);
+  say("mMsg", ["Stawka: {0}. Odkryj pierwsze pole.", mBet]);
 };
 $("field").onclick = (e) => {
   const b = e.target.closest("button");
@@ -189,13 +195,15 @@ $("field").onclick = (e) => {
   if (mines.has(i)) {
     mOpen = false;
     showMines();
-    return say("mMsg", `Mina! Przegrywasz ${mBet}.`);
+    return say("mMsg", ["Mina! Przegrywasz {0}.", mBet]);
   }
   if (opened.size === 25 - mineCount) return cashMines();
   showMines();
   const next = Math.floor(mBet * mineFactor(opened.size + 1, mineCount));
-  say("mMsg", `Następny diament da ${next}.`);
+  say("mMsg", ["Następny diament da {0}.", next]);
 };
+
+onLang(showMines);
 
 /* ---------- kości ---------- */
 const DICE_BETS = [
@@ -218,8 +226,9 @@ function showDice(values) {
   });
 }
 function showDiceBets() {
-  $("kBets").innerHTML = DICE_BETS.map((b, i) => `<button data-i="${i}" aria-pressed="${i === kBet}" ${rolling ? "disabled" : ""}>${b.name}<b>${times(b.x)}</b></button>`).join("");
+  $("kBets").innerHTML = DICE_BETS.map((b, i) => `<button data-i="${i}" aria-pressed="${i === kBet}" ${rolling ? "disabled" : ""}>${T(b.name)}<b>${times(b.x)}</b></button>`).join("");
 }
+onLang(showDiceBets);
 $("kBets").onclick = (e) => {
   const b = e.target.closest("button");
   if (!b || rolling) return;
@@ -244,7 +253,7 @@ $("kGo").onclick = async () => {
   showDiceBets();
   pay(won);
   $("kSum").textContent = `${a} + ${b} = ${a + b}`;
-  say("kMsg", won ? `Trafione! Wypłata: ${won}` : "Pudło. Jeszcze raz?", won > 0);
+  say("kMsg", won ? ["Trafione! Wypłata: {0}", won] : "Pudło. Jeszcze raz?", won > 0);
   if (won) celebrate("kMsg");
 };
 
@@ -277,66 +286,7 @@ $("fGo").onclick = async () => {
   const won = FIELDS[i] * bet;
   turning = $("fGo").disabled = false;
   pay(won);
-  say("fMsg", won > bet ? `${times(FIELDS[i])}! Wypłata: ${won}` : won ? "Stawka wraca do ciebie." : "Puste pole. Jeszcze raz?", won > bet);
+  say("fMsg", won > bet ? ["×{0}! Wypłata: {1}", FIELDS[i], won] : won ? "Stawka wraca do ciebie." : "Puste pole. Jeszcze raz?", won > bet);
   if (won > bet) celebrate("fMsg");
 };
 
-/* ---------- sala ---------- */
-$("rays").innerHTML = Array.from({ length: 18 }, (_, i) => {
-  const p = (a) => `${700 + 1400 * Math.cos(a)} ${300 + 1400 * Math.sin(a)}`, a = (i * Math.PI) / 9 + 0.09;
-  return `<path d="M700 300L${p(a)}L${p(a + Math.PI / 18)}Z" fill="#721832"/>`;
-}).join("");
-const artCard = (x, y, turn, r, s, size = 0.72) => `<g transform="translate(${x} ${y}) rotate(${turn}) scale(${size}) translate(-56 -80)"><rect x="-5" y="6" width="112" height="160" rx="10" opacity=".35"/><rect width="112" height="160" rx="10" fill="#fffaf0"/>
-  <g fill="${s === "kier" || s === "karo" ? "#c8152f" : "#1a1a20"}"><text x="11" y="33" font-size="30" font-weight="700">${r}</text><use href="#${s}" x="11" y="40" width="20" height="20"/><use href="#${s}" x="29" y="62" width="62" height="62"/></g></g>`;
-const artDie = (x, y, turn, n) => `<g transform="translate(${x} ${y}) rotate(${turn})"><rect x="-38" y="-28" width="74" height="74" rx="14" opacity=".35"/><rect x="-36" y="-36" width="74" height="74" rx="14" fill="#cdbf9f"/><rect x="-36" y="-36" width="70" height="70" rx="14" fill="#fffaf0"/>${PIPS[n].map((p) => `<circle cx="${((p - 1) % 3) * 20 - 21}" cy="${Math.ceil(p / 3) * 20 - 41}" r="6.5" fill="#c41d38"/>`).join("")}</g>`;
-const chipStack = (x, y, count, c, dark) => `<ellipse cx="${x - 6}" cy="${y + 12}" rx="44" ry="16" fill="#21040e" opacity=".45"/>` + Array.from({ length: count }, (_, i) => {
-  const t = y - i * 13;
-  return `<path d="M${x - 40} ${t}v11a40 14 0 0 0 80 0v-11Z" fill="${dark}"/><path d="M${x - 24} ${t + 11}v11l12 3v-11ZM${x + 12} ${t + 14}v11l12-3v-11Z" fill="#fff"/><ellipse cx="${x}" cy="${t}" rx="40" ry="14" fill="${c}"/><ellipse cx="${x}" cy="${t}" rx="27" ry="9" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="9 5"/>`;
-}).join("");
-$("props").innerHTML = artCard(100, 167, -18, "A", "pik", 1) + artCard(194, 150, 8, "K", "kier", 1)
-  + chipStack(300, 240, 7, "#d9304b", "#8b0c22") + chipStack(225, 262, 4, "#2f86cf", "#174f80") + chipStack(355, 268, 2, "#efb857", "#8c5518");
-const toHall = (behavior) => $("hall").scrollIntoView({ behavior });
-$("toGames").onclick = () => toHall(calm ? "auto" : "smooth");
-const GAMES = [
-  ["ruletka", "Ruletka", "#0c5b47", '<svg id="tileWheel" x="10" y="8" width="220" height="220" viewBox="-200 -200 400 400"></svg>'],
-  ["automat", "Automat", "#b3203a", '<rect x="18" y="26" width="204" height="100" rx="14" fill="url(#brass)"/>' + [0, 1, 2].map((i) => `<rect x="${28 + i * 63}" y="36" width="58" height="80" rx="6" fill="#fff8e8"/><use href="#siodemka" x="${32 + i * 63}" y="51" width="50" height="50"/>`).join("")],
-  ["blackjack", "Blackjack", "#1b4d7c", artCard(88, 80, -13, "A", "pik", 0.8) + artCard(152, 78, 9, "K", "kier", 0.8)],
-  ["poker", "Wideo poker", "#313c94", [["10", -34, 46, 98], ["J", -17, 82, 82], ["Q", 0, 120, 77], ["K", 17, 158, 82], ["A", 34, 194, 98]].map(([r, t, x, y]) => artCard(x, y, t, r, "kier", 0.6)).join("")],
-  ["plinko", "Plinko", "#5a3590", [0, 1, 2, 3, 4].map((r) => Array.from({ length: r + 2 }, (_, j) => `<circle cx="${120 + (j - (r + 1) / 2) * 34}" cy="${28 + r * 25}" r="6" fill="url(#brass)"/>`).join("")).join("") + '<circle cx="137" cy="62" r="13" fill="#c9c4d8"/><circle cx="135" cy="60" r="10" fill="#fff"/>'],
-  ["miny", "Miny", "#8f541f", [0, 1, 2, 3, 4, 5].map((i) => { const x = 36 + (i % 3) * 58, y = 20 + (i > 2 ? 58 : 0); return `<rect x="${x}" y="${y + 4}" width="52" height="52" rx="9" opacity=".35"/><rect x="${x}" y="${y}" width="52" height="52" rx="9" fill="${i === 4 ? "#e2203c" : i === 2 || i === 3 ? "#d79a55" : "#5f3410"}"/>` + (i === 4 ? `<use href="#mina" x="${x + 7}" y="${y + 7}" width="38" height="38"/>` : i === 2 || i === 3 ? "" : `<use href="#klejnot" x="${x + 7}" y="${y + 7}" width="38" height="38"/>`); }).join("")],
-  ["kosci", "Kości", "#0f6c74", artDie(80, 84, -14, 5) + artDie(164, 70, 12, 6)],
-  ["kolo", "Koło fortuny", "#94286b", '<svg id="tileFortune" x="15" y="2" width="210" height="216" viewBox="-200 -212 400 412"></svg>'],
-];
-$("tiles").innerHTML = GAMES.map(([id, name, bg, art]) =>
-  `<a href="#/${id}" style="background:${bg}"><svg viewBox="0 0 240 150" aria-hidden="true">${art}</svg><span>${name}</span></a>`).join("");
-
-function route() {
-  const game = GAMES.find(([id]) => location.hash === "#/" + id), id = game ? game[0] : "";
-  for (const s of document.querySelectorAll(".screen")) s.hidden = s.dataset.screen !== id;
-  $("back").hidden = !game;
-  $("title").textContent = game ? game[1] : "Kasyno";
-  document.title = game ? `${game[1]} – Kasyno` : "Kasyno";
-  document.body.style.background = game ? game[2] : "";
-  scrollTo(0, 0);
-}
-// Po wyjściu z gry wracamy od razu do kafli, nie na stronę tytułową.
-addEventListener("hashchange", () => {
-  route();
-  $("title").focus({ preventScroll: true });
-  if ($("back").hidden) toHall("auto");
-});
-
-/* ---------- start ---------- */
-for (const id of ["heroWheel", "tileWheel", "wheel"]) drawWheel($(id));
-for (const id of ["tileFortune", "fortune"]) drawFortune($(id));
-$("dealer").innerHTML = $("player").innerHTML = '<div class="card ghost"></div>'.repeat(2);
-vCards = ["10", "J", "Q", "K", "A"].map((r) => ({ r, s: "kier" }));
-showPoker([]);
-showReels();
-showMines();
-showDice([5, 6]);
-showDiceBets();
-markChips();
-showBets();
-pay(0);
-route();

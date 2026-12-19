@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#37081a" />
-    <meta name="description" content="Osiem gier na wirtualne żetony. Bez prawdziwych pieniędzy." />
+    <meta name="description" content="Ruletka, automat, blackjack, poker, keno i inne gry w przeglądarce." />
     <title>Kasyno</title>
     <link rel="stylesheet" href="./style.css" />
   </head>
@@ -26,6 +26,7 @@
         <symbol id="siodemka" viewBox="0 0 100 100"><path d="M14 12h74v18C68 48 58 66 57 92H30c1-25 12-43 29-57H32v9H14Z" fill="#8c5518" transform="translate(4 4)" /><path d="M14 12h74v18C68 48 58 66 57 92H30c1-25 12-43 29-57H32v9H14Z" fill="#e2203c" stroke="#ffe3a1" stroke-width="4" stroke-linejoin="round" /><path d="M21 19h58" stroke="#ff8d95" stroke-width="4" stroke-linecap="round" /></symbol>
         <symbol id="klejnot" viewBox="0 0 100 100"><path d="M26 16h48l22 25-46 47L4 41Z" fill="#35c3e8" /><path d="M26 16 34 41H4ZM74 16l22 25H66Z" fill="#8be6fb" /><path d="M34 41h32L50 16Z" fill="#d8f8ff" /><path d="M66 41h30L50 88Z" fill="#1583b5" /><path d="M34 41h32L50 88Z" fill="#23a4d3" /></symbol>
         <symbol id="mina" viewBox="0 0 100 100"><path d="M50 6v88M6 50h88M19 19l62 62M81 19 19 81" stroke="#17171c" stroke-width="9" stroke-linecap="round" /><circle cx="50" cy="50" r="30" fill="#2a2a33" /><path d="M24 64a30 30 0 0 0 54-3 34 34 0 0 1-54 3Z" fill="#0c0c10" /><circle cx="40" cy="39" r="7" fill="#fff" opacity=".85" /><circle cx="57" cy="55" r="6" fill="#ff4257" /></symbol>
+        <symbol id="rakieta" viewBox="0 0 100 100"><path d="M40 74h20l4 10-14 15-14-15Z" fill="#ffb13d" /><path d="M44 74h12l1 7-7 9-7-9Z" fill="#fff3c4" /><path d="M32 46 14 66v16l20-10ZM68 46l18 20v16L66 72Z" fill="#c41d38" /><path d="M50 2c18 14 24 40 16 74H34C26 42 32 16 50 2Z" fill="#f6f3fb" /><path d="M50 2c18 14 24 40 16 74H54C62 46 62 22 50 2Z" fill="#c3bcd6" /><path d="M50 2c8 6 13 14 16 23H34C37 16 42 8 50 2Z" fill="#e2203c" /><circle cx="50" cy="43" r="10" fill="#1668a5" stroke="#8c86a3" stroke-width="4" /></symbol>
       </defs>
     </svg>
 
@@ -33,6 +34,7 @@
       <a id="back" class="small" href="#/" hidden>‹ Gry</a>
       <h1 id="title" tabindex="-1">Kasyno</h1>
       <div class="purse">
+        <button id="lang" class="small">EN</button>
         <button id="refill" class="small" aria-label="Dobierz 1000 żetonów" hidden>+1000</button>
         <span class="balance"><i class="coin"></i><b id="balance">1000</b><span class="sr"> żetonów</span></span>
       </div>
@@ -44,18 +46,18 @@
           <svg class="rays" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="rays"></svg>
           <div class="intro">
             <h2>Stoły są otwarte</h2>
-            <p>Osiem gier w jednym miejscu. Dostajesz 1000 żetonów na start i grasz tylko dla zabawy.</p>
-            <button id="toGames" class="btn">Wybierz grę</button>
+            <p>Dwanaście gier w jednym miejscu. Na start dostajesz 1000 żetonów.</p>
+            <a class="btn" href="#/gry">Wybierz grę</a>
           </div>
           <div class="art" aria-hidden="true">
             <svg id="heroWheel" viewBox="-200 -200 400 400"></svg>
             <svg class="props" viewBox="0 0 400 300" id="props"></svg>
           </div>
         </div>
-        <div class="hall" id="hall">
-          <div class="welcome"><h2>Wybierz grę</h2><p>Żetony są wirtualne i służą tylko do zabawy. Nie można ich kupić ani wypłacić.</p></div>
-          <nav id="tiles" aria-label="Gry"></nav>
-        </div>
+      </section>
+
+      <section class="screen hall" data-screen="gry" hidden>
+        <nav id="tiles" aria-label="Gry"></nav>
       </section>
 
       <section class="screen" data-screen="ruletka" hidden>
@@ -176,8 +178,64 @@
           </div>
         </div>
       </section>
+
+      <section class="screen" data-screen="rakieta" hidden>
+        <p class="rule">Rakieta leci, a mnożnik rośnie. Wypłać, zanim wybuchnie.</p>
+        <div class="duo">
+          <div class="flight"><svg id="sky" viewBox="0 0 440 380" role="img" aria-label="Lot rakiety"></svg><b id="gFactor"></b></div>
+          <div class="panel">
+            <ol id="gPast" class="past" aria-label="Ostatnie loty"></ol>
+            <p id="gMsg" class="msg" role="status">Wybierz stawkę i wystartuj.</p>
+            <div class="chips" role="group" aria-label="Stawka"></div>
+            <button id="gGo" class="btn"></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="wyzej" hidden>
+        <p class="rule">Zgadnij, czy następna karta będzie wyższa czy niższa. As jest najniższy, król najwyższy.</p>
+        <div class="duo">
+          <div class="guess"><div id="hCard"></div><div id="hPast"></div></div>
+          <div class="panel">
+            <p id="hMsg" class="msg" role="status">Wybierz stawkę i zagraj.</p>
+            <div class="opts" role="group" aria-label="Zgadnij kartę"><button id="hUp"></button><button id="hDown"></button></div>
+            <div class="chips" role="group" aria-label="Stawka"></div>
+            <button id="hGo" class="btn"></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="keno" hidden>
+        <p class="rule">Zaznacz od 1 do 6 liczb. Wylosujemy 10 z 40.</p>
+        <div class="duo">
+          <div id="qGrid" class="keno" role="group" aria-label="Liczby"></div>
+          <div class="panel">
+            <p id="qMsg" class="msg" role="status">Zaznacz swoje liczby.</p>
+            <ul id="qPays" class="pays text" aria-label="Wypłaty za stawkę"></ul>
+            <div class="pair"><button id="qQuick" class="small">Na chybił trafił</button><button id="qClear" class="small">Wyczyść</button></div>
+            <div class="chips" role="group" aria-label="Stawka"></div>
+            <button id="qGo" class="btn">Losuj</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="zdrapka" hidden>
+        <p class="rule">Zdrap pole palcem albo myszką. Trzy takie same symbole wygrywają.</p>
+        <div class="duo">
+          <div class="ticket"><div id="zCells"></div><canvas id="foil"></canvas></div>
+          <div class="panel">
+            <p id="zMsg" class="msg" role="status">Wybierz stawkę i kup zdrapkę.</p>
+            <ul id="zPays" class="pays" aria-label="Wypłaty za stawkę"></ul>
+            <div class="chips" role="group" aria-label="Stawka"></div>
+            <button id="zGo" class="btn"></button>
+          </div>
+        </div>
+      </section>
     </main>
+    <script src="./jezyk.js"></script>
     <script src="./kasyno.js"></script>
     <script src="./gry.js"></script>
+    <script src="./gry2.js"></script>
+    <script src="./sala.js"></script>
   </body>
 </html>

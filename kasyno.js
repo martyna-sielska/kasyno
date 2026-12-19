@@ -23,7 +23,8 @@ function pay(diff) {
 $("refill").onclick = () => pay(1000);
 
 function say(id, text, win = false) {
-  $(id).textContent = text;
+  said[id] = text;
+  $(id).textContent = T(text);
   $(id).classList.toggle("win", win);
 }
 function celebrate(id) {
@@ -81,11 +82,11 @@ const spot = (id, label, name, cls, h, v, x, has) => (SPOTS[id] = { label, name,
 spot("n0", "0", "Zero", "z", "1/1/4/2", "1/3/2/6", 35, (n) => n === 0);
 for (let n = 1; n <= 36; n++) {
   const row = Math.ceil(n / 3) + 1, k = (n - 1) % 3;
-  spot("n" + n, n, "Numer " + n, color(n), `${3 - k}/${row}`, `${row}/${3 + k}`, 35, (w) => w === n);
+  spot("n" + n, n, ["Numer {0}", n], color(n), `${3 - k}/${row}`, `${row}/${3 + k}`, 35, (w) => w === n);
 }
 for (let k = 0; k < 3; k++) {
-  spot("k" + k, "2:1", `Kolumna ${k + 1}`, "out", `${3 - k}/14`, `14/${3 + k}`, 2, (n) => n > 0 && (n - 1) % 3 === k);
-  spot("t" + k, ["1–12", "13–24", "25–36"][k], `Tuzin ${k + 1}`, "out", `4/${2 + 4 * k}/5/${6 + 4 * k}`, `${2 + 4 * k}/2/${6 + 4 * k}/3`, 2, (n) => n > 0 && Math.ceil(n / 12) === k + 1);
+  spot("k" + k, "2:1", ["Kolumna {0}", k + 1], "out", `${3 - k}/14`, `14/${3 + k}`, 2, (n) => n > 0 && (n - 1) % 3 === k);
+  spot("t" + k, ["1–12", "13–24", "25–36"][k], ["Tuzin {0}", k + 1], "out", `4/${2 + 4 * k}/5/${6 + 4 * k}`, `${2 + 4 * k}/2/${6 + 4 * k}/3`, 2, (n) => n > 0 && Math.ceil(n / 12) === k + 1);
 }
 [
   ["1–18", "Od 1 do 18", "out", (n) => n > 0 && n < 19],
@@ -102,14 +103,16 @@ const total = (list) => list.reduce((s, b) => s + b.v, 0);
 const payout = (list, n) => list.reduce((s, b) => s + (SPOTS[b.id].has(n) ? b.v * (SPOTS[b.id].x + 1) : 0), 0);
 
 $("table").innerHTML = Object.entries(SPOTS).map(([id, s]) =>
-  `<button class="cell ${s.cls}" data-id="${id}" style="--h:${s.h};--v:${s.v}" aria-label="${s.name}" title="${s.name}">${s.label}</button>`).join("");
+  `<button class="cell ${s.cls}" data-id="${id}" style="--h:${s.h};--v:${s.v}" >${T(String(s.label))}</button>`).join("");
 
 function showBets() {
   const sums = {};
   for (const b of placed) sums[b.id] = (sums[b.id] || 0) + b.v;
   for (const cell of $("table").children) {
     const { id } = cell.dataset, sum = sums[id], old = cell.querySelector(".chip");
-    cell.setAttribute("aria-label", SPOTS[id].name + (sum ? `, postawiono ${sum}` : ""));
+    cell.title = T(SPOTS[id].name);
+    cell.setAttribute("aria-label", sum ? T("{0}, postawiono {1}", SPOTS[id].name, sum) : cell.title);
+    cell.firstChild.data = T(String(SPOTS[id].label));
     if (old && +old.textContent === sum) continue;
     old?.remove();
     if (sum) {
@@ -121,7 +124,7 @@ function showBets() {
   $("rRepeat").disabled = spinning || !lastPlaced.length;
 }
 const clearHit = () => document.querySelector(".cell.hit")?.classList.remove("hit");
-const stakeText = () => (placed.length ? `Na stole: ${total(placed)}` : "Połóż żeton na wybranym polu.");
+const stakeText = () => (placed.length ? ["Na stole: {0}", total(placed)] : "Połóż żeton na wybranym polu.");
 function changeBets(list) {
   if (total(list) > money) return say("rMsg", "Nie masz tylu żetonów.");
   clearHit();
@@ -163,7 +166,7 @@ $("rSpin").onclick = async () => {
   await wait(5100);
 
   const won = payout(placed, n);
-  const what = n ? `${n} ${color(n) === "r" ? "czerwone" : "czarne"}` : "Zero";
+  const what = n ? [color(n) === "r" ? "{0} czerwone" : "{0} czarne", n] : "Zero";
   pay(won);
   lastPlaced = placed;
   placed = [];
@@ -172,7 +175,7 @@ $("rSpin").onclick = async () => {
   document.querySelector(`[data-id=n${n}]`).classList.add("hit");
   $("hist").insertAdjacentHTML("afterbegin", `<li class="${color(n)}">${n}</li>`);
   if ($("hist").children.length > 7) $("hist").lastChild.remove();
-  say("rMsg", won ? `${what}. Wypłata: ${won}` : `${what}. Tym razem nic.`, won > 0);
+  say("rMsg", won ? ["{0}. Wypłata: {1}", what, won] : ["{0}. Tym razem nic.", what], won > 0);
   if (won > stake) celebrate("rMsg");
   await wait(1800);
   if (!spinning) $("wheel").closest(".screen").classList.remove("spin");
@@ -229,7 +232,7 @@ async function pull() {
   pay(won);
   pulling = false;
   $("sSpin").disabled = $("lever").disabled = false;
-  say("sMsg", won ? `Wypłata: ${won}!` : "Nic z tego. Jeszcze raz?", won > 0);
+  say("sMsg", won ? ["Wypłata: {0}!", won] : "Nic z tego. Jeszcze raz?", won > 0);
   if (won) {
     $("reels").classList.add("win");
     celebrate("sMsg");
@@ -261,7 +264,7 @@ function points(hand) {
 const natural = (hand) => hand.length === 2 && points(hand) === 21;
 function cardHTML({ r, s }, cls) {
   const red = s === "kier" || s === "karo" ? "red" : "";
-  return `<div class="card ${red} ${cls}" role="img" aria-label="${r} ${s}"><span>${r}</span>${icon(s, "s")}${icon(s, "l")}</div>`;
+  return `<div class="card ${red} ${cls}" role="img" aria-label="${T("{0} {1}", r, s)}"><span>${r}</span>${icon(s, "s")}${icon(s, "l")}</div>`;
 }
 function showHands() {
   const hide = phase === "play";
@@ -269,7 +272,7 @@ function showHands() {
     $(id).innerHTML = hand.map((c, i) => {
       const fresh = i >= shown[id] ? "new" : "";
       return hide && id === "dealer" && i === 1
-        ? `<div class="card back ${fresh}" role="img" aria-label="Zakryta karta"></div>`
+        ? `<div class="card back ${fresh}" role="img" aria-label="${T("Zakryta karta")}"></div>`
         : cardHTML(c, fresh);
     }).join("");
     shown[id] = hand.length;
@@ -289,13 +292,13 @@ function buttons() {
 function finish() {
   const p = points(mine), d = points(his);
   let back = 0, text;
-  if (p > 21) text = `Masz ${p}, to za dużo. Przegrywasz ${bet}.`;
-  else if (natural(mine) && !natural(his)) { back = bet * 2.5; text = `Blackjack! Wygrywasz ${bet * 1.5}.`; }
-  else if (natural(his) && !natural(mine)) text = `Krupier ma blackjacka. Przegrywasz ${bet}.`;
-  else if (d > 21) { back = bet * 2; text = `Krupier przekroczył 21. Wygrywasz ${bet}.`; }
-  else if (p > d) { back = bet * 2; text = `${p} do ${d}. Wygrywasz ${bet}.`; }
+  if (p > 21) text = ["Masz {0}, to za dużo. Przegrywasz {1}.", p, bet];
+  else if (natural(mine) && !natural(his)) { back = bet * 2.5; text = ["Blackjack! Wygrywasz {0}.", bet * 1.5]; }
+  else if (natural(his) && !natural(mine)) text = ["Krupier ma blackjacka. Przegrywasz {0}.", bet];
+  else if (d > 21) { back = bet * 2; text = ["Krupier przekroczył 21. Wygrywasz {0}.", bet]; }
+  else if (p > d) { back = bet * 2; text = ["{0} do {1}. Wygrywasz {2}.", p, d, bet]; }
   else if (p === d) { back = bet; text = "Remis. Stawka wraca do ciebie."; }
-  else text = `${p} do ${d}. Przegrywasz ${bet}.`;
+  else text = ["{0} do {1}. Przegrywasz {2}.", p, d, bet];
   phase = "idle";
   pay(back);
   showHands();
@@ -328,7 +331,7 @@ $("bDeal").onclick = () => {
   if (natural(mine) || natural(his)) return finish();
   showHands();
   buttons();
-  say("bMsg", `Stawka: ${bet}. Twój ruch.`);
+  say("bMsg", ["Stawka: {0}. Twój ruch.", bet]);
 };
 $("bHit").onclick = () => {
   if (phase !== "play") return;
@@ -343,8 +346,9 @@ $("bDouble").onclick = () => {
   if (phase !== "play" || mine.length !== 2 || money < bet) return;
   pay(-bet);
   bet *= 2;
-  say("bMsg", `Stawka podwojona: ${bet}.`);
+  say("bMsg", ["Stawka podwojona: {0}.", bet]);
   mine.push(deck.pop());
   dealerTurn();
 };
 
+onLang(() => { showBets(); if (mine.length) showHands(); });
